@@ -148,6 +148,21 @@ export default function AssetCalculatorPage({ params }: Props) {
         </div>
       )}
 
+      {asset.slug === "xau-gold" && (
+        <div className="mx-auto mt-6 max-w-3xl rounded-xl border border-primary/30 bg-primary/5 px-5 py-4 text-sm">
+          <span className="text-muted-foreground">
+            Trading gold? See the{" "}
+            <Link
+              href="/xauusd-stop-loss-calculator"
+              className="font-medium text-primary hover:underline"
+            >
+              XAUUSD stop loss calculator
+            </Link>{" "}
+            to convert a 100-ounce gold stop into exact dollar risk.
+          </span>
+        </div>
+      )}
+
       {/* Cross-links */}
       {comparison && <ComparisonTable comparison={comparison} />}
 

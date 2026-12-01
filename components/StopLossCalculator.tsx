@@ -35,8 +35,12 @@ function unitLabel(asset: Asset): string {
   return "point";
 }
 
-export function StopLossCalculator() {
-  const [slug, setSlug] = useState(ASSETS[0].slug);
+export function StopLossCalculator({
+  initialAssetSlug,
+}: {
+  initialAssetSlug?: string;
+}) {
+  const [slug, setSlug] = useState(initialAssetSlug ?? ASSETS[0].slug);
   const [entry, setEntry] = useState("");
   const [stop, setStop] = useState("");
   const [size, setSize] = useState("1");
