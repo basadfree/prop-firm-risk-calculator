@@ -11,7 +11,7 @@
     "postinstall": "node scripts/fix-vercel-og-windows.mjs"
   },
   "dependencies": {
-    "@vercel/og": "^0.6.5",
+    "@vercel/og": "^1.4.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "jspdf": "^2.5.2",
