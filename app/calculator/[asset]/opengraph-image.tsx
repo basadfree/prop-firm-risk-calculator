@@ -10,15 +10,16 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 interface Params {
-  params: { asset: string };
+  params: Promise<{ asset: string }>;
   id: string;
 }
 
 export async function generateImageMetadata({ params }: Params) {
-  const asset = getAssetBySlug(params.asset);
+  const { asset: assetSlug } = await params;
+  const asset = getAssetBySlug(assetSlug);
   return [
     {
-      id: params.asset,
+      id: assetSlug,
       alt: asset
         ? `${asset.name} (${asset.symbol}) position size calculator for prop firms`
         : "Position size calculator for prop firms",
@@ -27,7 +28,8 @@ export async function generateImageMetadata({ params }: Params) {
 }
 
 export default async function OGImage({ params }: Params) {
-  const asset = getAssetBySlug(params.asset);
+  const { asset: assetSlug } = await params;
+  const asset = getAssetBySlug(assetSlug);
 
   const safe = asset ?? {
     symbol: "RISK",
