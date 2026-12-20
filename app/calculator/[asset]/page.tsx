@@ -27,11 +27,12 @@ export function generateStaticParams() {
 }
 
 interface Props {
-  params: { asset: string };
+  params: Promise<{ asset: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const asset = getAssetBySlug(params.asset);
+  const { asset: assetSlug } = await params;
+  const asset = getAssetBySlug(assetSlug);
   if (!asset) return {};
   const url = absoluteUrl(`/calculator/${asset.slug}`);
 
@@ -75,8 +76,9 @@ function workedExample(slug: string) {
   return out.result;
 }
 
-export default function AssetCalculatorPage({ params }: Props) {
-  const asset = getAssetBySlug(params.asset);
+export default async function AssetCalculatorPage({ params }: Props) {
+  const { asset: assetSlug } = await params;
+  const asset = getAssetBySlug(assetSlug);
   if (!asset) return notFound();
 
   const example = workedExample(asset.slug);
