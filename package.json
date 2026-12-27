@@ -11,10 +11,10 @@
     "postinstall": "node scripts/fix-vercel-og-windows.mjs"
   },
   "dependencies": {
-    "@vercel/og": "^0.6.5",
+    "@vercel/og": "^1.4.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "jspdf": "^2.5.2",
+    "jspdf": "^4.2.1",
     "lucide-react": "^0.453.0",
     "next": "15.5.31",
     "react": "^18.3.1",
@@ -26,9 +26,13 @@
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.1",
     "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.47",
+    "postcss": "^8.5.23",
     "tailwindcss": "^3.4.14",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^5.6.3"
+  },
+  "overrides": {
+    "postcss": "$postcss",
+    "dompurify": "^3.5.0"
   }
 }
